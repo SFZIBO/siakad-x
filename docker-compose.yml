@@ -1,0 +1,35 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: development
+      SECRET_KEY: local-training-secret-change-me
+      DATABASE_URL: postgresql+psycopg2://siakad:siakad@db:5432/siakad_x
+      SECURITY_LEVEL: beginner
+      UPLOAD_FOLDER: /app/app/static/uploads
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: siakad
+      POSTGRES_PASSWORD: siakad
+      POSTGRES_DB: siakad_x
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U siakad -d siakad_x"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

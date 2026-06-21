@@ -1,0 +1,62 @@
+:root {
+  --sx-navy: #172033;
+  --sx-teal: #0f766e;
+  --sx-gold: #b7791f;
+  --sx-ink: #1f2937;
+  --sx-soft: #f6f8fb;
+}
+
+body {
+  background: var(--sx-soft);
+  color: var(--sx-ink);
+}
+
+.navbar {
+  background: var(--sx-navy);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--sx-teal);
+  color: white;
+  font-weight: 800;
+}
+
+.page-shell {
+  max-width: 1180px;
+}
+
+.card {
+  border-radius: 8px;
+  border: 1px solid #d9e1ea;
+  box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+}
+
+.metric {
+  border-left: 4px solid var(--sx-teal);
+}
+
+.badge-level {
+  background: #e7f5f2;
+  color: #075e57;
+  border: 1px solid #b8ded7;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.doc-section {
+  background: white;
+  border-top: 1px solid #d9e1ea;
+  padding: 28px 0;
+}
+
+.lab-item {
+  border-left: 4px solid var(--sx-gold);
+}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Security Configuration</h1>
+<div class="row g-3">
+  {% for name, cfg in {
+    "beginner": {"desc": "Baseline untuk memahami kerentanan umum dan dampak validasi minimal."},
+    "intermediate": {"desc": "Menambahkan lockout, password lebih kuat, dan upload allowlist lebih ketat."},
+    "advanced": {"desc": "Simulasi hardening dengan kebijakan password kuat, PDF-only upload, dan scanning simulator."}
+  }.items() %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h2 class="h5">{{ name|title }}</h2>
+        <p>{{ cfg.desc }}</p>
+        <form method="post">
+          <input type="hidden" name="level" value="{{ name }}">
+          <button class="btn btn-outline-primary btn-sm">Lihat Cara Mengaktifkan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<div class="card mt-3"><div class="card-body">
+  <h2 class="h5">Level Aktif</h2>
+  <p class="mb-0">Ubah <code>SECURITY_LEVEL</code> di <code>docker-compose.yml</code> menjadi <code>beginner</code>, <code>intermediate</code>, atau <code>advanced</code>, lalu jalankan ulang container.</p>
+</div></div>
+{% endblock %}

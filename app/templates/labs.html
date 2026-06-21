@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <div>
+    <h1 class="h3">Security Training Labs</h1>
+    <p class="text-muted mb-0">Fokus defensive security, secure coding, dan pengujian legal di Docker lokal.</p>
+  </div>
+  <span class="badge badge-level fs-6">{{ security_level|title }}</span>
+</div>
+{% set labs = [
+  ("Authentication Lab", "Password Policy, Session Handling, MFA, Account Lockout", "Login, change password, MFA simulator, remember me, dan session management."),
+  ("Authorization Lab", "RBAC, Access Control, Privilege Management", "Role permission memisahkan Super Admin, Admin Akademik, Dosen, Mahasiswa, Orang Tua, Keuangan, dan Perpustakaan."),
+  ("Input Validation Lab", "Validasi Form, Sanitasi Data, File Validation", "Form akademik dan upload membandingkan validasi pada level berbeda."),
+  ("API Security Lab", "JWT, Rate Limiting, API Key Management", "REST API memakai JWT dan menampilkan rate limiting/API key sebagai simulator konfigurasi."),
+  ("Upload Security Lab", "MIME Validation, File Restriction, Malware Scan Simulation", "Allowlist file makin ketat dari Beginner ke Advanced."),
+  ("Business Logic Lab", "Persetujuan KRS, Persyaratan Mata Kuliah, Pembayaran UKT, Validasi Prasyarat", "Data mata kuliah, UKT, dan prasyarat dibuat untuk latihan validasi proses akademik."),
+  ("Logging Lab", "Security Event Logging, Audit Trail, Monitoring Dashboard", "Login history, audit trail, upload, messaging, dan authorization denial dicatat.")
+] %}
+<div class="row g-3">
+  {% for title, topics, description in labs %}
+  <div class="col-lg-6">
+    <div class="card lab-item h-100">
+      <div class="card-body">
+        <h2 class="h5">{{ title }}</h2>
+        <div class="text-muted mb-2">{{ topics }}</div>
+        <p class="mb-0">{{ description }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

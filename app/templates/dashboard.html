@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <div>
+    <h1 class="h3 mb-1">Dashboard {{ current_user.role }}</h1>
+    <p class="text-muted mb-0">{{ current_user.name }} · Session management aktif · Semua data fiktif</p>
+  </div>
+  <a class="btn btn-outline-primary" href="{{ url_for('web.security_config') }}">Security Configuration</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card metric"><div class="card-body"><div class="text-muted">Security Level</div><div class="fs-4 fw-semibold">{{ security_level|title }}</div></div></div></div>
+  <div class="col-md-4"><div class="card metric"><div class="card-body"><div class="text-muted">Password Policy</div><div class="fs-4 fw-semibold">{{ level_config.password_min }}+ chars</div></div></div></div>
+  <div class="col-md-4"><div class="card metric"><div class="card-body"><div class="text-muted">Upload Allowlist</div><div class="fs-6 fw-semibold">{{ level_config.allowed_uploads|join(", ") }}</div></div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card mb-3">
+      <div class="card-header bg-white fw-semibold">Fitur Role</div>
+      <div class="card-body">
+        <div class="row g-2">
+          {% for item in widgets %}
+          <div class="col-sm-6 col-lg-4"><div class="border rounded p-3 bg-light h-100">{{ item }}</div></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header bg-white fw-semibold">Jadwal Kuliah</div>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead><tr><th>Kelas</th><th>Mata Kuliah</th><th>Dosen</th><th>Jadwal</th></tr></thead>
+          <tbody>
+            {% for class in classes %}
+            <tr><td>{{ class.name }}</td><td>{{ class.course_code }}</td><td>{{ class.lecturer_name }}</td><td>{{ class.schedule }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-header bg-white fw-semibold">Mahasiswa Fiktif</div>
+      <div class="list-group list-group-flush">
+        {% for student in students %}
+        <div class="list-group-item">
+          <div class="fw-semibold">{{ student.name }}</div>
+          <div class="small text-muted">{{ student.nim }} · {{ student.program }} · UKT {{ student.ukt_status }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header bg-white fw-semibold">Login History & Activity</div>
+      <div class="list-group list-group-flush">
+        {% for log in logs %}
+        <div class="list-group-item small">
+          <div class="fw-semibold">{{ log.event }}</div>
+          <div class="text-muted">{{ log.actor }} · {{ log.created_at.strftime("%Y-%m-%d %H:%M") }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

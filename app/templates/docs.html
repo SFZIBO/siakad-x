@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">Dokumentasi Internal</h1>
+<section class="doc-section"><div class="container-fluid px-0">
+  <h2 class="h4">Arsitektur Sistem</h2>
+  <p>SIAKAD-X berjalan sebagai Flask web app, PostgreSQL database, Bootstrap frontend, REST API JWT, file upload lokal, dan audit logging. Semua identitas, data akademik, transaksi UKT, pesan, dan materi kuliah adalah fiktif untuk pelatihan legal di Docker lokal.</p>
+  <ul>
+    <li>Web UI: authentication, dashboard role, LMS, messaging, admin CRUD, audit.</li>
+    <li>API: <code>/api/auth/login</code>, <code>/api/students</code>, <code>/api/courses</code>, <code>/api/classes</code>, <code>/api/mobile/dashboard</code>, <code>/api/materials</code>, <code>/api/docs</code>.</li>
+    <li>Security levels: Beginner, Intermediate, Advanced melalui <code>SECURITY_LEVEL</code>.</li>
+  </ul>
+</div></section>
+<section class="doc-section"><div class="container-fluid px-0">
+  <h2 class="h4">OWASP Top 10</h2>
+  <ul>
+    <li>Broken Access Control: uji pemisahan role dan permission internal.</li>
+    <li>Cryptographic Failures: gunakan secret unik saat keluar dari lab lokal.</li>
+    <li>Injection: validasi input dan ORM dipakai sebagai contoh mitigasi.</li>
+    <li>Insecure Design: business logic KRS, prasyarat, dan UKT dipakai untuk threat modeling.</li>
+    <li>Security Misconfiguration: level keamanan dan dokumentasi konfigurasi dibuat eksplisit.</li>
+    <li>Vulnerable Components: pin dependency dan review image Docker secara berkala.</li>
+    <li>Identification and Authentication Failures: MFA, lockout, reset, session, dan password policy disimulasikan.</li>
+    <li>Software and Data Integrity Failures: upload allowlist dan audit event membantu kontrol integritas.</li>
+    <li>Security Logging and Monitoring Failures: audit trail mencatat event penting.</li>
+    <li>SSRF: endpoint eksternal tidak disediakan; validasi outbound harus ditambahkan bila fitur integrasi dibuat.</li>
+  </ul>
+</div></section>
+<section class="doc-section"><div class="container-fluid px-0">
+  <h2 class="h4">Secure Coding Guidelines</h2>
+  <ul>
+    <li>Terapkan deny-by-default untuk role dan permission.</li>
+    <li>Gunakan validasi server-side untuk semua form, API, dan upload.</li>
+    <li>Simpan password dengan hashing adaptif, bukan plaintext.</li>
+    <li>Catat event keamanan tanpa menulis rahasia ke log.</li>
+    <li>Batasi tipe file, ukuran file, dan lokasi penyimpanan upload.</li>
+    <li>Rotasi secret, gunakan HTTPS di luar lab lokal, dan pisahkan konfigurasi dari kode.</li>
+  </ul>
+</div></section>
+<section class="doc-section"><div class="container-fluid px-0">
+  <h2 class="h4">Checklist Pentest Akademik</h2>
+  <ul>
+    <li>Verifikasi akses role untuk KRS, KHS, nilai, UKT, LMS, dan audit.</li>
+    <li>Uji form dengan input tidak valid dan pastikan data ditolak secara aman.</li>
+    <li>Uji lifecycle session: login, remember me, logout, change password, reset simulator.</li>
+    <li>Uji JWT: token hilang, token salah, token kedaluwarsa, dan akses endpoint mobile.</li>
+    <li>Uji upload dokumen dengan ekstensi yang diizinkan dan ditolak.</li>
+    <li>Pastikan semua percobaan penting tercatat di audit trail.</li>
+  </ul>
+</div></section>
+<section class="doc-section"><div class="container-fluid px-0">
+  <h2 class="h4">Mitigasi Kerentanan</h2>
+  <p>Modul ini sengaja diarahkan untuk pembelajaran defensif: pahami risiko, tambahkan kontrol, lalu validasi kontrol tersebut di sistem milik sendiri. Tidak ada fitur eksploitasi otomatis atau panduan menyerang sistem pihak ketiga.</p>
+  <ul>
+    <li>Authentication: MFA simulator, account lockout, password policy bertahap.</li>
+    <li>Authorization: RBAC dan helper permission pada route sensitif.</li>
+    <li>API: JWT signed token, error response konsisten, dokumentasi endpoint.</li>
+    <li>Upload: secure filename, extension allowlist, ukuran maksimum, scan simulation.</li>
+    <li>Monitoring: event keamanan, login history, audit trail.</li>
+  </ul>
+</div></section>
+{% endblock %}

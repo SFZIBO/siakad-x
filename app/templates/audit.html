@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Audit Trail & Monitoring Dashboard</h1>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr><th>Waktu</th><th>Actor</th><th>Event</th><th>Detail</th><th>IP</th></tr></thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+          <td>{{ log.actor }}</td>
+          <td><span class="badge text-bg-secondary">{{ log.event }}</span></td>
+          <td>{{ log.detail }}</td>
+          <td>{{ log.ip_address }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

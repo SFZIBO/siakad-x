@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h1 class="h4">LMS Upload</h1>
+      <form method="post" enctype="multipart/form-data">
+        <input name="title" class="form-control mb-2" placeholder="Judul materi/tugas" required>
+        <select name="category" class="form-select mb-2">
+          <option>Materi</option><option>Tugas</option><option>Quiz</option><option>Forum Diskusi</option>
+        </select>
+        <input name="file" type="file" class="form-control mb-3" required>
+        <button class="btn btn-primary w-100">Upload</button>
+      </form>
+      <p class="small text-muted mt-3 mb-0">Upload Security Lab: MIME validation, file restriction, dan malware scan simulation berubah sesuai level.</p>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card"><div class="card-header bg-white fw-semibold">Materi dan Tugas</div>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead><tr><th>Judul</th><th>Kategori</th><th>Uploader</th><th>Download</th></tr></thead>
+          <tbody>
+            {% for m in materials %}
+            <tr><td>{{ m.title }}</td><td>{{ m.category }}</td><td>{{ m.uploaded_by }}</td><td><a href="{{ url_for('web.download', filename=m.filename) }}">Unduh</a></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

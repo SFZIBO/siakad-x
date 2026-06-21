@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Dashboard Admin</h1>
+  <div class="btn-group">
+    {% for name in ["students", "lecturers", "courses", "classes"] %}
+    <a class="btn btn-sm {{ 'btn-primary' if model == name else 'btn-outline-primary' }}" href="{{ url_for('web.admin', model=name) }}">{{ name|title }}</a>
+    {% endfor %}
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h2 class="h5">Tambah {{ model|title }}</h2>
+      <form method="post">
+        {% if model == "students" %}
+        <input name="nim" class="form-control mb-2" placeholder="NIM" required>
+        <input name="name" class="form-control mb-2" placeholder="Nama" required>
+        <input name="program" class="form-control mb-2" placeholder="Program Studi" required>
+        <input name="semester" type="number" class="form-control mb-2" placeholder="Semester" required>
+        <input name="parent_name" class="form-control mb-2" placeholder="Orang Tua">
+        <select name="ukt_status" class="form-select mb-2"><option>Lunas</option><option>Belum Lunas</option><option>Cicilan</option></select>
+        {% elif model == "lecturers" %}
+        <input name="nidn" class="form-control mb-2" placeholder="NIDN" required>
+        <input name="name" class="form-control mb-2" placeholder="Nama Dosen" required>
+        <input name="department" class="form-control mb-2" placeholder="Departemen" required>
+        {% elif model == "courses" %}
+        <input name="code" class="form-control mb-2" placeholder="Kode MK" required>
+        <input name="name" class="form-control mb-2" placeholder="Nama MK" required>
+        <input name="credits" type="number" class="form-control mb-2" placeholder="SKS" required>
+        <input name="prerequisite" class="form-control mb-2" placeholder="Prasyarat">
+        {% else %}
+        <input name="name" class="form-control mb-2" placeholder="Nama Kelas" required>
+        <input name="course_code" class="form-control mb-2" placeholder="Kode MK" required>
+        <input name="lecturer_name" class="form-control mb-2" placeholder="Dosen" required>
+        <input name="schedule" class="form-control mb-2" placeholder="Jadwal" required>
+        {% endif %}
+        <button class="btn btn-primary w-100">Simpan Data Fiktif</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card"><div class="table-responsive">
+      <table class="table mb-0">
+        <thead><tr><th>ID</th><th>Data</th><th>Detail</th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.name }}</td>
+            <td class="small text-muted">
+              {% if model == "students" %}{{ row.nim }} · {{ row.program }} · Semester {{ row.semester }}
+              {% elif model == "lecturers" %}{{ row.nidn }} · {{ row.department }}
+              {% elif model == "courses" %}{{ row.code }} · {{ row.credits }} SKS · Prasyarat {{ row.prerequisite or "-" }}
+              {% else %}{{ row.course_code }} · {{ row.lecturer_name }} · {{ row.schedule }}
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

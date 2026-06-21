@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h1 class="h4">Notification System</h1>
+      <form method="post">
+        <select name="recipient_role" class="form-select mb-2">
+          {% for role in ["Mahasiswa", "Dosen", "Orang Tua", "Keuangan", "Perpustakaan"] %}<option>{{ role }}</option>{% endfor %}
+        </select>
+        <input name="subject" class="form-control mb-2" placeholder="Subjek" required>
+        <textarea name="body" class="form-control mb-3" rows="5" placeholder="Pesan" required></textarea>
+        <button class="btn btn-primary w-100">Kirim Simulator</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card"><div class="card-header bg-white fw-semibold">Internal Messaging</div>
+      <div class="list-group list-group-flush">
+        {% for m in messages %}
+        <div class="list-group-item"><div class="fw-semibold">{{ m.subject }}</div><div class="small text-muted">{{ m.sender }} ke {{ m.recipient_role }} · {{ m.created_at.strftime("%Y-%m-%d %H:%M") }}</div><div>{{ m.body }}</div></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
